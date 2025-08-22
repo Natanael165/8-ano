@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometria Plana - 3º Bimestre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 50%, #bbe1fa 100%);
+            color: #1b262c;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        h1 {
+            color: #0f4c75;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(to right, #0f4c75, #3282b8);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, #3282b8, #bbe1fa);
+            color: #1b262c;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .topic.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            color: #0f4c75;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 3px solid #3282b8;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #3282b8;
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #bbe1fa 0%, #3282b8 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #1b262c;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .visualization {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .angle-vis {
+            width: 250px;
+            height: 150px;
+            position: relative;
+            border: 2px solid #0f4c75;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+        
+        .geometric-tool {
+            width: 60px;
+            height: 60px;
+            background-color: #3282b8;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .shape-vis {
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 70px solid transparent;
+            border-right: 70px solid transparent;
+            border-bottom: 120px solid #0f4c75;
+        }
+        
+        .circle {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #bbe1fa 0%, #3282b8 100%);
+            border-radius: 50%;
+            border: 3px solid #0f4c75;
+        }
+        
+        .interactive-box {
+            background: linear-gradient(135deg, #e0f0ff 0%, #a0cfff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        button {
+            background: linear-gradient(to right, #0f4c75, #3282b8);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        input, select {
+            padding: 10px;
+            border: 2px solid #0f4c75;
+            border-radius: 5px;
+            margin: 0 10px;
+            width: 100px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .result {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #0f4c75;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a0cfff 0%, #e0f0ff 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .angle-type {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px;
+        }
+        
+        .angle-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #a0cfff 0%, #3282b8 100%);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .formula-box {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #0f4c75;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .visualization {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Estilos para SVG e elementos geométricos */
+        svg {
+            margin: 10px;
+        }
+        
+        .parallel-lines {
+            width: 250px;
+            height: 150px;
+            position: relative;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0f4c75;
+        }
+        
+        .transversal {
+            position: absolute;
+            width: 120%;
+            height: 2px;
+            background-color: #3282b8;
+            transform: rotate(45deg);
+            transform-origin: left center;
+            top: 50%;
+            left: -10%;
+        }
+        
+        .angle-label {
+            position: absolute;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #3282b8;
+        }
+        
+        .theorem-box {
+            background: linear-gradient(135deg, #e0f0ff 0%, #a0cfff 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Geometria Plana - 3º Bimestre</h1>
+        <p>Explore os conceitos de ângulos, semelhança, teoremas e cálculos de área</p>
+        <nav>
+            <button class="nav-btn" onclick="showTopic('angulos')">Ângulos e Paralelas</button>
+            <button class="nav-btn" onclick="showTopic('semelhanca')">Semelhança de Triângulos</button>
+            <button class="nav-btn" onclick="showTopic('tales')">Teorema de Tales</button>
+            <button class="nav-btn" onclick="showTopic('pitagoras')">Teorema de Pitágoras</button>
+            <button class="nav-btn" onclick="showTopic('circunferencia')">Circunferência</button>
+            <button class="nav-btn" onclick="showTopic('areas')">Área de Polígonos</button>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <!-- Ângulos formados por paralelas cortadas por uma transversal -->
+        <div id="angulos" class="topic">
+            <h2>Ângulos Formados por Paralelas Cortadas por uma Transversal</h2>
+            
+            <h3>O que são?</h3>
+            <p>Quando duas retas paralelas são cortadas por uma transversal, formam-se oito ângulos com relações específicas. Esses ângulos podem ser correspondentes, alternos internos, alternos externos ou colaterais.</p>
+            
+            <div class="visualization">
+                <div class="parallel-lines">
+                    <div class="line" style="top: 30%;"></div>
+                    <div class="line" style="top: 70%;"></div>
+                    <div class="transversal"></div>
+                    <div class="angle-label" style="top: 25%; left: 40%;">α</div>
+                    <div class="angle-label" style="top: 75%; left: 40%;">α</div>
+                    <div class="angle-label" style="top: 25%; left: 60%;">β</div>
+                    <div class="angle-label" style="top: 75%; left: 60%;">β</div>
+                </div>
+            </div>
+            
+            <h3>Para que servem?</h3>
+            <p>Estas relações angulares são fundamentais para resolver problemas geométricos, provar teoremas e calcular medidas desconhecidas em figuras complexas. São aplicadas em arquitetura, engenharia e design.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Em uma escada, os degraus são paralelos e o corrimão é uma transversal, formando ângulos iguais.</p>
+                <p>Na construção civil, vigas paralelas cortadas por outras formam ângulos que precisam ser calculados para garantir a estabilidade da estrutura.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Identifique os ângulos:</h3>
+                <p>Se duas retas paralelas são cortadas por uma transversal, e um ângulo mede 45°, quanto mede seu correspondente?</p>
+                <button onclick="alert('Seu ângulo correspondente também mede 45°, pois ângulos correspondentes entre paralelas são congruentes.')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Semelhança de triângulos -->
+        <div id="semelhanca" class="topic">
+            <h2>Semelhança de Triângulos</h2>
+            
+            <h3>O que é?</h3>
+            <p>Dois triângulos são semelhantes quando possuem os mesmos ângulos internos e lados correspondentes proporcionais. Os casos de semelhança são: AA (ângulo-ângulo), LAL (lado-ângulo-lado) e LLL (lado-lado-lado).</p>
+            
+            <div class="visualization">
+                <div class="shape-vis">
+                    <svg width="150" height="150">
+                        <polygon points="30,120 75,30 120,120" style="fill:#bbe1fa;stroke:#0f4c75;stroke-width:2" />
+                        <text x="40" y="110" fill="#0f4c75">A</text>
+                        <text x="75" y="40" fill="#0f4c75">B</text>
+                        <text x="110" y="110" fill="#0f4c75">C</text>
+                    </svg>
+                </div>
+                <div class="shape-vis">
+                    <svg width="150" height="150">
+                        <polygon points="45,130 75,50 105,130" style="fill:#a0cfff;stroke:#0f4c75;stroke-width:2" />
+                        <text x="50" y="120" fill="#0f4c75">D</text>
+                        <text x="75" y="60" fill="#0f4c75">E</text>
+                        <text x="100" y="120" fill="#0f4c75">F</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>A semelhança de triângulos permite resolver problemas de medidas inacessíveis, como calcular a altura de um prédio usando sua sombra, ou determinar distâncias indiretamente.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Para medir a altura de um prédio, podemos comparar a sombra do prédio com a sombra de um objeto de altura conhecida, usando a semelhança de triângulos.</p>
+                <p>Na fotografia, objetos semelhantes mantêm as mesmas proporções, mesmo em tamanhos diferentes.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Calcule usando semelhança:</h3>
+                <p>Se um poste de 5m projeta uma sombra de 3m, e uma árvore projeta uma sombra de 7,5m na mesma hora, qual é a altura da árvore?</p>
+                <button onclick="alert('A altura da árvore é 12,5m. (5/3 = x/7,5 → x = (5 × 7,5)/3 = 12,5)')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Teorema de Tales -->
+        <div id="tales" class="topic">
+            <h2>Teorema de Tales</h2>
+            
+            <h3>O que é?</h3>
+            <p>O Teorema de Tales afirma que quando um feixe de retas paralelas é cortado por retas transversais, os segmentos determinados nas transversais são proporcionais.</p>
+            
+            <div class="visualization">
+                <div style="width: 250px; height: 200px; background-color: #f8f9fa; border-radius: 10px; position: relative; padding: 10px;">
+                    <div style="position: absolute; width: 100%; height: 2px; background-color: #0f4c75; top: 25%; left: 0;"></div>
+                    <div style="position: absolute; width: 100%; height: 2px; background-color: #0f4c75; top: 50%; left: 0;"></div>
+                    <div style="position: absolute; width: 100%; height: 2px; background-color: #0f4c75; top: 75%; left: 0;"></div>
+                    
+                    <div style="position: absolute; width: 2px; height: 100%; background-color: #3282b8; left: 30%; top: 0; transform: rotate(25deg); transform-origin: top left;"></div>
+                    <div style="position: absolute; width: 2px; height: 100%; background-color: #3282b8; left: 70%; top: 0; transform: rotate(25deg); transform-origin: top left;"></div>
+                    
+                    <div style="position: absolute; top: 23%; left: 30%; color: #0f4c75; font-weight: bold;">A</div>
+                    <div style="position: absolute; top: 23%; left: 70%; color: #0f4c75; font-weight: bold;">B</div>
+                    <div style="position: absolute; top: 48%; left: 30%; color: #0f4c75; font-weight: bold;">C</div>
+                    <div style="position: absolute; top: 48%; left: 70%; color: #0f4c75; font-weight: bold;">D</div>
+                    <div style="position: absolute; top: 73%; left: 30%; color: #0f4c75; font-weight: bold;">E</div>
+                    <div style="position: absolute; top: 73%; left: 70%; color: #0f4c75; font-weight: bold;">F</div>
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>O Teorema de Tales é utilizado para dividir segmentos em partes proporcionais, resolver problemas de mapas e escalas, e calcular distâncias inacessíveis.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Em um mapa, as distâncias entre cidades são proporcionais às distâncias reais, seguindo uma escala que aplica o Teorema de Tales.</p>
+                <p>Na arquitetura, o teorema é usado para criar plantas baixas proporcionais às construções reais.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Aplique o Teorema de Tales:</h3>
+                <p>Se AB = 4cm, BC = 6cm e DE = 6cm, quanto mede EF?</p>
+                <button onclick="alert('EF mede 9cm. (AB/BC = DE/EF → 4/6 = 6/EF → EF = (6 × 6)/4 = 9)')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Teorema de Pitágoras -->
+        <div id="pitagoras" class="topic">
+            <h2>Teorema de Pitágoras</h2>
+            
+            <h3>O que é?</h3>
+            <p>O Teorema de Pitágoras estabelece que em um triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c².</p>
+            
+            <div class="visualization">
+                <div class="shape-vis">
+                    <svg width="180" height="180">
+                        <polygon points="30,150 30,30 150,150" style="fill:#e0f0ff;stroke:#0f4c75;stroke-width:2" />
+                        <text x="20" y="90" fill="#0f4c75">b</text>
+                        <text x="90" y="165" fill="#0f4c75">c</text>
+                        <text x="50" y="70" fill="#0f4c75">a</text>
+                        <path d="M25,30 L25,40 L35,40 L35,30" stroke="#0f4c75" fill="none" />
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="formula-box">
+                <p>a² = b² + c²</p>
+                <p>Onde:</p>
+                <p>a = hipotenusa</p>
+                <p>b e c = catetos</p>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>O Teorema de Pitágoras é usado para calcular distâncias, determinar se um triângulo é retângulo, resolver problemas de geometria e é fundamental na trigonometria.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Para calcular a distância em linha reta entre dois pontos, como os extremos de um campo de futebol, usamos o Teorema de Pitágoras.</p>
+                <p>Na construção, o teorema é usado para garantir que os cantos das estruturas formem ângulos retos.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Calcule com Pitágoras:</h3>
+                <p>Se um triângulo retângulo tem catetos medindo 3cm e 4cm, quanto mede a hipotenusa?</p>
+                <button onclick="alert('A hipotenusa mede 5cm. (3² + 4² = 9 + 16 = 25 → √25 = 5)')">Ver resposta</button>
+                
+                <div style="margin-top: 20px;">
+                    <p>Calcule você mesmo:</p>
+                    <input type="number" id="cateto1" placeholder="Cateto 1" value="3"> cm
+                    <input type="number" id="cateto2" placeholder="Cateto 2" value="4"> cm
+                    <button onclick="calculateHipotenusa()">Calcular Hipotenusa</button>
+                    <div id="hipotenusaResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Circunferência: elementos e relações -->
+        <div id="circunferencia" class="topic">
+            <h2>Circunferência: Elementos e Relações</h2>
+            
+            <h3>O que é?</h3>
+            <p>Uma circunferência é o conjunto de todos os pontos equidistantes de um ponto central. Seus elementos principais são: raio, diâmetro, corda, arco, setor circular e segmento circular.</p>
+            
+            <div class="visualization">
+                <div class="circle"></div>
+                <div style="text-align: center;">
+                    <div class="geometric-tool">➰</div>
+                    <div class="geometric-tool">📏</div>
+                    <div class="geometric-tool">📐</div>
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>O estudo da circunferência é essencial para entender movimentos circulares, engrenagens, rodas e qualquer sistema que envolva rotação. Também é fundamental para a trigonometria.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>As rodas de veículos são aplicações práticas de circunferências, onde o raio determina o tamanho da roda.</p>
+                <p>Em arquitetura, arcos e cúpulas são baseados em propriedades das circunferências.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Calcule o comprimento:</h3>
+                <p>Se uma circunferência tem raio de 5cm, qual é seu comprimento? (Use π = 3,14)</p>
+                <button onclick="alert('O comprimento é 31,4cm. (C = 2 × π × r = 2 × 3,14 × 5 = 31,4)')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Área de polígonos -->
+        <div id="areas" class="topic">
+            <h2>Área de Polígonos: Losango, Trapézio, Círculo e Setores Circulares</h2>
+            
+            <h3>O que são?</h3>
+            <p>Área é a medida da superfície ocupada por uma figura plana. Cada polígono possui uma fórmula específica para o cálculo de sua área:</p>
+            
+            <div class="formula-box">
+                <p>Losango: A = (D × d)/2 (onde D e d são as diagonais)</p>
+                <p>Trapézio: A = [(B + b) × h]/2 (onde B é base maior, b é base menor e h é altura)</p>
+                <p>Círculo: A = π × r² (onde r é o raio)</p>
+                <p>Setor Circular: A = (α × π × r²)/360° (onde α é o ângulo do setor)</p>
+            </div>
+            
+            <h3>Para que servem?</h3>
+            <p>O cálculo de áreas é fundamental na construção civil, arquitetura, design, agricultura e qualquer atividade que envolva medição de superfícies.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Para calcular quantos metros quadrados de piso são necessários para uma sala, calculamos a área do piso.</p>
+                <p>Na agricultura, calcula-se a área de plantio para determinar a quantidade de sementes necessárias.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Calcule a área:</h3>
+                <p>Qual a área de um círculo com raio de 4cm? (Use π = 3,14)</p>
+                <button onclick="alert('A área é 50,24cm². (A = π × r² = 3,14 × 4² = 3,14 × 16 = 50,24)')">Ver resposta</button>
+                
+                <div style="margin-top: 20px;">
+                    <p>Calcule a área de um losango:</p>
+                    <input type="number" id="diagonalMaior" placeholder="Diagonal maior" value="8"> cm
+                    <input type="number" id="diagonalMenor" placeholder="Diagonal menor" value="6"> cm
+                    <button onclick="calculateAreaLosango()">Calcular Área</button>
+                    <div id="areaLosangoResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Página educativa sobre Geometria Plana - 3º Bimestre</p>
+        <p>© 2023 - Matemática Visual</p>
+    </footer>
+
+    <script>
+        // Função para mostrar o tópico selecionado e ocultar os outros
+        function showTopic(topicId) {
+            // Oculta todos os tópicos
+            const topics = document.querySelectorAll('.topic');
+            topics.forEach(topic => {
+                topic.classList.remove('visible');
+            });
+            
+            // Mostra o tópico selecionado
+            const selectedTopic = document.getElementById(topicId);
+            selectedTopic.classList.add('visible');
+            
+            // Scroll suave até o tópico
+            selectedTopic.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Calcular hipotenusa
+        function calculateHipotenusa() {
+            const cateto1 = parseFloat(document.getElementById('cateto1').value);
+            const cateto2 = parseFloat(document.getElementById('cateto2').value);
+            
+            if (isNaN(cateto1) || isNaN(cateto2)) {
+                alert('Por favor, insira valores válidos!');
+                return;
+            }
+            
+            const hipotenusa = Math.sqrt(cateto1 * cateto1 + cateto2 * cateto2);
+            document.getElementById('hipotenusaResult').innerHTML = `Hipotenusa: ${hipotenusa.toFixed(2)} cm`;
+        }
+        
+        // Calcular área do losango
+        function calculateAreaLosango() {
+            const diagonalMaior = parseFloat(document.getElementById('diagonalMaior').value);
+            const diagonalMenor = parseFloat(document.getElementById('diagonalMenor').value);
+            
+            if (isNaN(diagonalMaior) || isNaN(diagonalMenor)) {
+                alert('Por favor, insira valores válidos!');
+                return;
+            }
+            
+            const area = (diagonalMaior * diagonalMenor) / 2;
+            document.getElementById('areaLosangoResult').innerHTML = `Área: ${area} cm²`;
+        }
+        
+        // Inicializa a página mostrando o primeiro tópico
+        window.onload = function() {
+            showTopic('angulos');
+            
+            // Adiciona observador de interseção para animar os tópicos quando aparecem na tela
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observa todos os tópicos
+            document.querySelectorAll('.topic').forEach(topic => {
+                observer.observe(topic);
+            });
+        };
+    </script>
+</body>
+</html>
